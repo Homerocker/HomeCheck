@@ -880,8 +880,8 @@ function HomeCheck:refreshPlayerCooldowns(playerName, class)
     local _, race = UnitRace(playerName)
 
     for spellID, spellConfig in pairs(self.spells) do
-        if (not class or not spellConfig.class or spellConfig.class == class)
-                        and (not race or not spellConfig.race or spellConfig.race == race) then
+        if (not spellConfig.class or spellConfig.class == class)
+                        and (not spellConfig.race or spellConfig.race == race) then
             if self.db.profile.spells[spellID] and self:isSpellEnabled(spellID) and self:UnitHasAbility(playerName, spellID)
             and (not self:isSpellTanksOnly(spellID) or LibGroupTalents:GetUnitRole(playerName) == "tank")
             and (not self.db.global.selfignore or playerName ~= currentPlayer) then
